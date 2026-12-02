@@ -1,42 +1,39 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, { useContext } from 'react';
 import { SocialIcon } from 'react-social-icons';
 import { ThemeContext } from 'styled-components';
 import endpoints from '../constants/endpoints';
+import useFetch from '../hooks/useFetch';
 
-const styles = {
-  iconStyle: {
-    marginLeft: 10,
-    marginRight: 10,
-    marginBottom: 10,
-  },
+const LABELS = {
+  linkedin: 'LinkedIn',
+  whatsapp: 'WhatsApp',
+  email: 'Email',
+  github: 'GitHub',
 };
 
 function Social() {
   const theme = useContext(ThemeContext);
-  const [data, setData] = useState(null);
+  const data = useFetch(endpoints.social);
 
-  useEffect(() => {
-    fetch(endpoints.social, {
-      method: 'GET',
-    })
-      .then((res) => res.json())
-      .then((res) => setData(res))
-      .catch((err) => err);
-  }, []);
+  if (!data) return null;
 
   return (
-    <div className="mt-5">
-      {data ? data.social.map((social) => (
+    <div className="social-row">
+      {data.social.map((social) => (
         <SocialIcon
           key={social.network}
-          style={styles.iconStyle}
+          className="social-row__icon"
+          style={{ width: 42, height: 42 }}
           url={social.href}
           network={social.network}
           bgColor={theme.socialIconBgColor}
+          fgColor={theme.socialIconFgColor}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
+          title={LABELS[social.network] || social.network}
+          label={LABELS[social.network] || social.network}
         />
-      )) : null}
+      ))}
     </div>
   );
 }

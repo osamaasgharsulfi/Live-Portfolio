@@ -3,7 +3,8 @@
         {
             "component": "About",
             "path": "/about",
-            "headerTitle": "About"
+            "headerTitle": "About",
+            "subtitle": "The person behind the commits — how I think, what I build, and what I care about."
         },
         {
             "component": "Skills",
@@ -18,12 +19,14 @@
         {
             "component": "Experience",
             "path": "/experience",
-            "headerTitle": "Experience"
+            "headerTitle": "Experience",
+            "subtitle": "4+ years across healthcare, enterprise, PropTech and international development."
         },
         {
             "component": "Projects",
             "path": "/projects",
-            "headerTitle": "Projects"
+            "headerTitle": "Projects",
+            "subtitle": "Selected platforms I've designed, built and shipped to production."
         }
     ]
 }

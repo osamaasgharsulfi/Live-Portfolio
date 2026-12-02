@@ -1,15 +1,15 @@
 {
-  "short_name": "Mayank Agarwal",
-  "name": "Mayank Agarwal - Portfolio",
+  "short_name": "Osama Asghar",
+  "name": "Osama Asghar — Full Stack Developer",
   "icons": [
     {
       "src": "images/logo.png",
       "type": "image/png",
-      "sizes": "425x225"
+      "sizes": "1254x1254"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0c0e12",
+  "background_color": "#0c0e12"
 }

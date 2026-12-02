@@ -1,29 +1,27 @@
-import React from 'react';
-import DarkModeToggle from 'react-dark-mode-toggle';
+import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import AppContext from '../AppContext';
+import Icon from './ui/Icon';
 
-function ThemeToggler(props) {
-  const { onClick } = props;
-  const handleOnChange = (darkMode) => {
-    darkMode.toggle();
-    onClick();
-  };
+function ThemeToggler({ onClick }) {
+  const { darkMode } = useContext(AppContext);
+  const isDark = darkMode.value;
+  const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
 
   return (
-    <>
-      <AppContext.Consumer>
-        {(values) => (
-          <div style={{ marginBottom: 8 }}>
-            <DarkModeToggle
-              onChange={() => handleOnChange(values.darkMode)}
-              checked={values.darkMode.value}
-              size={50}
-            />
-          </div>
-        )}
-      </AppContext.Consumer>
-    </>
+    <button
+      type="button"
+      className={`icon-btn theme-toggle${isDark ? ' is-dark' : ''}`}
+      onClick={() => {
+        darkMode.toggle();
+        onClick();
+      }}
+      aria-label={label}
+      title={label}
+    >
+      <Icon name="sun" size={17} className="theme-toggle__sun" />
+      <Icon name="moon" size={17} className="theme-toggle__moon" />
+    </button>
   );
 }
 

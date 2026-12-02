@@ -1,192 +1,209 @@
-import { Navbar, Nav, Container } from 'react-bootstrap';
-import React, { useEffect, useState, useContext } from 'react';
+import React, {
+  useContext, useEffect, useRef, useState,
+} from 'react';
+import PropTypes from 'prop-types';
+import { Navbar, Nav } from 'react-bootstrap';
 import { withRouter } from 'react-router';
-import { NavLink } from 'react-router-dom';
-import styled, { ThemeContext } from 'styled-components';
+import { Link, NavLink } from 'react-router-dom';
+import AppContext from '../AppContext';
 import endpoints from '../constants/endpoints';
+import useFetch from '../hooks/useFetch';
 import ThemeToggler from './ThemeToggler';
+import Icon from './ui/Icon';
+import { modKeyLabel } from './ui/platform';
 
-const styles = {
-  logoStyle: {
-    width: 50,
-    height: 40,
-  },
+// Spoken keyword -> route. Navigation goes through the router so it works with
+// the HashRouter + GitHub Pages sub-path (window.location.href = '/about' did not).
+const VOICE_ROUTES = [
+  { words: ['home'], path: '/', name: 'home' },
+  { words: ['about'], path: '/about', name: 'about' },
+  { words: ['skill'], path: '/skills', name: 'skills' },
+  { words: ['experience', 'career'], path: '/experience', name: 'experience' },
+  { words: ['project', 'portfolio'], path: '/projects', name: 'projects' },
+];
+
+const SpeechRecognition = typeof window !== 'undefined'
+  ? (window.SpeechRecognition || window.webkitSpeechRecognition)
+  : undefined;
+
+const speak = (message) => {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.speak(new SpeechSynthesisUtterance(message));
 };
 
-const ExternalNavLink = styled.a`
-  color: ${(props) => props.theme.navbarTheme.linkColor};
-  &:hover {
-    color: ${(props) => props.theme.navbarTheme.linkHoverColor};
-  }
-  &::after {
-    background-color: ${(props) => props.theme.accentColor};
-  }
-`;
-
-const InternalNavLink = styled(NavLink)`
-  color: ${(props) => props.theme.navbarTheme.linkColor};
-  &:hover {
-    color: ${(props) => props.theme.navbarTheme.linkHoverColor};
-  }
-  &::after {
-    background-color: ${(props) => props.theme.accentColor};
-  }
-  &.navbar__link--active {
-    color: ${(props) => props.theme.navbarTheme.linkActiveColor};
-  }
-`;
-
-const NavBar = () => {
-  const theme = useContext(ThemeContext);
-  const [data, setData] = useState(null);
+function NavBar({ history, location, onOpenPalette }) {
+  const { darkMode } = useContext(AppContext);
+  const data = useFetch(endpoints.navbar);
+  const home = useFetch(endpoints.home);
   const [expanded, setExpanded] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const recognitionRef = useRef(null);
 
   useEffect(() => {
-    fetch(endpoints.navbar, {
-      method: 'GET',
-    })
-      .then((res) => res.json())
-      .then((res) => setData(res))
-      .catch((err) => err);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const speakMessage = (message) => {
-    const synth = window.speechSynthesis;
-    const utterance = new SpeechSynthesisUtterance(message);
-    synth.speak(utterance);
-  };
+  useEffect(() => () => recognitionRef.current?.abort(), []);
+
+  // Collapse the mobile menu whenever the route changes (back/forward, palette, voice).
+  useEffect(() => { setExpanded(false); }, [location.pathname]);
+
+  const close = () => setExpanded(false);
 
   const processCommand = (command) => {
-    if (command.includes('home page') || command.includes('home section')) {
-      window.location.href = '/';
-      speakMessage('Going to home page');
-    } else if (command.includes('about page') || command.includes('about section')) {
-      window.location.href = '/about';
-      speakMessage('Going to about page');
-    } else if (command.includes('skills page') || command.includes('skills section')) {
-      window.location.href = '/skills';
-      speakMessage('Going to skills page');
-    } else if (command.includes('experience page') || command.includes('experience section')) {
-      window.location.href = '/experience';
-      speakMessage('Going to experience page');
-    } else if (command.includes('projects page') || command.includes('projects section')) {
-      window.location.href = '/projects';
-      speakMessage('Going to projects page');
+    if (/\bdark\b/.test(command)) {
+      darkMode.enable();
+      speak('Dark mode on');
+      return;
+    }
+    if (/\blight\b/.test(command)) {
+      darkMode.disable();
+      speak('Light mode on');
+      return;
+    }
+    const match = VOICE_ROUTES.find((route) => route.words.some((word) => command.includes(word)));
+    if (match) {
+      history.push(match.path);
+      speak(`Going to ${match.name} page`);
     } else {
-      speakMessage('Sorry, this page does not exist.');
+      speak('Sorry, this page does not exist.');
     }
   };
 
-
   const handleMicClick = () => {
-    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    if (isListening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+    const recognition = new SpeechRecognition();
     recognition.lang = 'en-US';
     recognition.interimResults = false;
-
-    recognition.onstart = () => {
-      setIsListening(true);
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-    };
-
+    recognition.onstart = () => setIsListening(true);
+    recognition.onend = () => setIsListening(false);
+    recognition.onerror = () => setIsListening(false);
     recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript.toLowerCase();
-      console.log("transcript", transcript);
-      processCommand(transcript);
+      processCommand(event.results[0][0].transcript.toLowerCase());
     };
-
+    recognitionRef.current = recognition;
     recognition.start();
   };
+
+  const sections = data?.sections || [];
+  const [firstName, ...rest] = (home?.name || '').split(' ');
 
   return (
     <Navbar
       fixed="top"
       expand="md"
-      bg="dark"
-      variant="dark"
-      className="navbar-custom"
+      className={`site-nav${scrolled ? ' is-scrolled' : ''}${expanded ? ' is-open' : ''}`}
       expanded={expanded}
+      onToggle={setExpanded}
     >
-      <Container>
-        {data?.logo && (
-          <Navbar.Brand href="/">
-            <img
-              src={`${process.env.PUBLIC_URL}/${data?.logo?.source}`}
-              className="d-inline-block align-top"
-              alt="main logo"
-              style={
-                data?.logo?.height && data?.logo?.width
-                  ? { height: data?.logo?.height, width: data?.logo?.width }
-                  : styles.logoStyle
-              }
-            />
-            {/* <div
-              style={{
-                fontFamily: '"Cedarville Cursive", serif',
-                fontWeight: 400,
-                fontStyle: "normal",
-              }}
-            >
-              Aowwwww
-            </div> */}
-          </Navbar.Brand>
-        )}
-        <Navbar.Toggle
-          aria-controls="responsive-navbar-nav"
-          onClick={() => setExpanded(!expanded)}
-        />
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="me-auto" />
-          <Nav>
-            {data
-              && data.sections?.map((section, index) => (section?.type === 'link' ? (
-                <ExternalNavLink
-                  key={section.title}
-                  href={section.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setExpanded(false)}
-                  className="navbar__link"
-                  theme={theme}
-                >
-                  {section.title}
-                </ExternalNavLink>
-              ) : (
-                <InternalNavLink
-                  key={section.title}
-                  onClick={() => setExpanded(false)}
-                  exact={index === 0}
-                  activeClassName="navbar__link--active"
-                  className="navbar__link"
-                  to={section.href}
-                  theme={theme}
-                >
-                  {section.title}
-                </InternalNavLink>
-              )))}
-          </Nav>
-          <button
-            onClick={handleMicClick}
-            className={`mic-btn ${isListening ? 'listening' : ''}`}
-            aria-label={isListening ? 'Stop voice recognition' : 'Start voice recognition'}
-            type="button"
-          >
-            🎤
-
-            <span className="tooltip">
-              {isListening ? 'Stop Listening' : 'Speak to navigate (e.g. “Home Page”, “Projects Page”)'}
+      <div className="site-nav__inner">
+        <Navbar.Brand as={Link} to="/" className="site-nav__brand" onClick={close}>
+          {data?.logo && (
+            <span className="site-nav__mark">
+              <img src={`${process.env.PUBLIC_URL}/${data.logo.source}`} alt="" />
             </span>
+          )}
+          {home && (
+            <span className="site-nav__name">
+              {firstName}
+              {' '}
+              <em>{rest.join(' ')}</em>
+            </span>
+          )}
+        </Navbar.Brand>
+
+        <div className="site-nav__mobile-tools">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => { close(); onOpenPalette(); }}
+            aria-label="Open command palette"
+          >
+            <Icon name="search" size={17} />
           </button>
-          <ThemeToggler
-            onClick={() => setExpanded(false)}
-          />
+          <Navbar.Toggle aria-controls="site-nav-collapse" className="site-nav__toggle" aria-label="Toggle navigation">
+            <span />
+            <span />
+          </Navbar.Toggle>
+        </div>
+
+        <Navbar.Collapse id="site-nav-collapse">
+          <Nav className="site-nav__links">
+            {sections.map((section) => (section.type === 'link' ? (
+              <a
+                key={section.title}
+                href={section.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-nav__link site-nav__link--external"
+                onClick={close}
+              >
+                {section.title}
+                <Icon name="arrowUpRight" size={14} />
+              </a>
+            ) : (
+              <NavLink
+                key={section.title}
+                exact={section.href === '/'}
+                to={section.href}
+                className="site-nav__link"
+                activeClassName="is-active"
+                onClick={close}
+              >
+                {section.title}
+              </NavLink>
+            )))}
+          </Nav>
+
+          <div className="site-nav__tools">
+            <button
+              type="button"
+              className="cmdk-trigger"
+              onClick={() => { close(); onOpenPalette(); }}
+              aria-label="Open command palette"
+            >
+              <Icon name="search" size={15} />
+              <span className="cmdk-trigger__text">Search</span>
+              <kbd>{modKeyLabel}</kbd>
+              <kbd>K</kbd>
+            </button>
+
+            {SpeechRecognition && (
+              <button
+                type="button"
+                onClick={handleMicClick}
+                className={`icon-btn mic-btn${isListening ? ' is-listening' : ''}`}
+                aria-label={isListening ? 'Stop voice navigation' : 'Start voice navigation'}
+                aria-pressed={isListening}
+              >
+                <Icon name="mic" size={17} />
+                <span className="nav-tip" role="tooltip">
+                  {isListening
+                    ? 'Listening… try “projects” or “dark mode”'
+                    : 'Voice navigation — say “projects”, “about” or “light mode”'}
+                </span>
+              </button>
+            )}
+
+            <ThemeToggler onClick={close} />
+          </div>
         </Navbar.Collapse>
-      </Container>
-    </Navbar >
+      </div>
+    </Navbar>
   );
+}
+
+NavBar.propTypes = {
+  history: PropTypes.shape({ push: PropTypes.func.isRequired }).isRequired,
+  location: PropTypes.shape({ pathname: PropTypes.string.isRequired }).isRequired,
+  onOpenPalette: PropTypes.func.isRequired,
 };
 
 const NavBarWithRouter = withRouter(NavBar);

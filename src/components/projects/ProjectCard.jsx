@@ -1,105 +1,96 @@
-import React, { useContext } from 'react';
-import {
-  Button, Card, Badge, Col,
-} from 'react-bootstrap';
+import React from 'react';
 import PropTypes from 'prop-types';
-import { ThemeContext } from 'styled-components';
 import ReactMarkdown from 'react-markdown';
+import Icon from '../ui/Icon';
+import trackSpotlight from '../ui/spotlight';
 
-const styles = {
-  badgeStyle: {
-    paddingLeft: 10,
-    paddingRight: 10,
-    paddingTop: 5,
-    paddingBottom: 5,
-    margin: 5,
-  },
-  cardStyle: {
-    borderRadius: 10,
-  },
-  cardTitleStyle: {
-    fontSize: 24,
-    fontWeight: 700,
-  },
-  cardTextStyle: {
-    textAlign: 'left',
-  },
-  linkStyle: {
-    textDecoration: 'none',
-    padding: 10,
-  },
-  buttonStyle: {
-    margin: 5,
-  },
-};
-
-const ProjectCard = (props) => {
-  const theme = useContext(ThemeContext);
-  const parseBodyText = (text) => <ReactMarkdown children={text} />;
-
-  const { project } = props;
+function ProjectCard({ project, index }) {
+  // "PVS – Performance of Veterinary Services (WOAH)" -> short name + full name.
+  const [name, ...rest] = project.title.split(/\s[–—-]\s/);
+  const fullName = rest.join(' – ');
+  const links = project.links || [];
 
   return (
-    <Col className="px-3 pt-3 pb-5" style={{ backgroundColor: '#808080' }}>
-      <Card
-        style={{
-          ...styles.cardStyle,
-          backgroundColor: theme.cardBackground,
-          borderColor: theme.cardBorderColor,
-        }}
-        text={theme.bsSecondaryVariant}
-      >
-        <Card.Img variant="top" src={`${process.env.PUBLIC_URL}/${project.image}`} />
-        <Card.Body>
-          <Card.Title style={styles.cardTitleStyle}>{project.title}</Card.Title>
-          <Card.Text style={styles.cardTextStyle}>
-            {parseBodyText(project.bodyText)}
-          </Card.Text>
-        </Card.Body>
-
-        <Card.Body>
-          {project?.links?.map((link) => (
-            <Button
-              key={link.href}
-              style={styles.buttonStyle}
-              variant={'outline-' + theme.bsSecondaryVariant}
-              onClick={() => window.open(link.href, '_blank')}
-            >
-              {link.text}
-            </Button>
-          ))}
-        </Card.Body>
-        {project.tags && (
-          <Card.Footer style={{ backgroundColor: theme.cardFooterBackground }}>
-            {project.tags.map((tag) => (
-              <Badge
-                key={tag}
-                pill
-                bg={theme.bsSecondaryVariant}
-                text={theme.bsPrimaryVariant}
-                style={styles.badgeStyle}
-              >
-                {tag}
-              </Badge>
-            ))}
-          </Card.Footer>
+    <article className="project-card spotlight" onMouseMove={trackSpotlight}>
+      <div className="project-card__media">
+        {project.image && (
+          <img
+            src={`${process.env.PUBLIC_URL}/${project.image}`}
+            alt={`${project.title} preview`}
+            loading="lazy"
+          />
         )}
-      </Card>
-    </Col>
+        <span className="project-card__index">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+
+      <div className="project-card__body">
+        {project.category && <p className="project-card__category">{project.category}</p>}
+        <h2 className="project-card__title">
+          {name}
+          {fullName && <span className="project-card__fullname">{fullName}</span>}
+        </h2>
+        <div className="project-card__text">
+          <ReactMarkdown children={project.bodyText} />
+        </div>
+
+        {project.highlights?.length > 0 && (
+          <details className="project-card__details">
+            <summary>
+              Key contributions
+              <span className="project-card__count">{project.highlights.length}</span>
+            </summary>
+            <ul>
+              {project.highlights.map((point) => (
+                <li key={point}>
+                  <ReactMarkdown children={point} components={{ p: 'span' }} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div className="project-card__footer">
+          {project.tags?.length > 0 && (
+            <ul className="tags" aria-label="Tech stack">
+              {project.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
+            </ul>
+          )}
+          {links.length > 0 && (
+            <div className="project-card__links">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  className="button button--small"
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.text}
+                  <Icon name="arrowUpRight" size={15} />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
   );
-};
+}
 
 ProjectCard.propTypes = {
   project: PropTypes.shape({
     title: PropTypes.string.isRequired,
     bodyText: PropTypes.string.isRequired,
+    category: PropTypes.string,
     image: PropTypes.string,
+    highlights: PropTypes.arrayOf(PropTypes.string),
     links: PropTypes.arrayOf(PropTypes.shape({
       text: PropTypes.string.isRequired,
       href: PropTypes.string.isRequired,
     })),
     tags: PropTypes.arrayOf(PropTypes.string),
   }).isRequired,
+  index: PropTypes.number.isRequired,
 };
 
 export default ProjectCard;

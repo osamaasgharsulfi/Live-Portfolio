@@ -1,112 +1,70 @@
-import React, { useEffect, useState, useContext } from 'react';
-import { Timeline, TimelineItem } from 'vertical-timeline-component-for-react';
-import { Container } from 'react-bootstrap';
+import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import PropTypes from 'prop-types';
-import { ThemeContext } from 'styled-components';
-import Fade from 'react-reveal';
 import Header from './Header';
 import endpoints from '../constants/endpoints';
+import useFetch from '../hooks/useFetch';
 import FallbackSpinner from './FallbackSpinner';
-import '../css/experience.css';
+import Reveal from './ui/Reveal';
+import trackSpotlight from './ui/spotlight';
 
-const styles = {
-  ulStyle: {
-    listStylePosition: 'outside',
-    paddingLeft: 20,
-  },
-  subtitleContainerStyle: {
-    marginTop: 10,
-    marginBottom: 10,
-  },
-  subtitleStyle: {
-    display: 'inline-block',
-  },
-  inlineChild: {
-    display: 'inline-block',
-  },
-  itemStyle: {
-    marginBottom: 10,
-  },
-};
-
-function Experience(props) {
-  const theme = useContext(ThemeContext);
-  const { header } = props;
-  const [data, setData] = useState(null);
-
-  useEffect(() => {
-    fetch(endpoints.experiences, {
-      method: 'GET',
-    })
-      .then((res) => res.json())
-      .then((res) => setData(res.experiences))
-      .catch((err) => err);
-  }, []);
+function Experience({ header, subtitle }) {
+  const data = useFetch(endpoints.experiences);
 
   return (
-    <>
-      <Header title={header} />
-
-      {data
-        ? (
-          <div className="section-content-container">
-            <Container>
-              <Timeline
-                lineColor={theme.timelineLineColor}
+    <div className="page-container">
+      <Header title={header} subtitle={subtitle} />
+      {data ? (
+        <ol className="xp">
+          {data.experiences.map((item, index) => {
+            const isCurrent = /present/i.test(item.dateText);
+            return (
+              <Reveal
+                as="li"
+                key={item.title + item.dateText}
+                className={`xp__item${isCurrent ? ' is-current' : ''}`}
+                delay={index * 60}
               >
-                {data.map((item) => (
-                  <Fade>
-                    <TimelineItem
-                      key={item.title + item.dateText}
-                      dateText={item.dateText}
-                      dateInnerStyle={{ background: theme.accentColor }}
-                      style={styles.itemStyle}
-                      bodyContainerStyle={{ color: theme.color }}
-                    >
-                      <h2 className="item-title">
-                        {item.title}
-                      </h2>
-                      <div style={styles.subtitleContainerStyle}>
-                        <h4 style={{ ...styles.subtitleStyle, color: theme.accentColor }}>
-                          {item.subtitle}
-                        </h4>
-                        {item.workType && (
-                        <h5 style={styles.inlineChild}>
-                    &nbsp;·
-                          {' '}
-                          {item.workType}
-                        </h5>
-                        )}
-                      </div>
-                      <ul style={styles.ulStyle}>
-                        {item.workDescription.map((point) => (
-                          <div key={point}>
-                            <li>
-                              <ReactMarkdown
-                                children={point}
-                                components={{
-                                  p: 'span',
-                                }}
-                              />
-                            </li>
-                            <br />
-                          </div>
-                        ))}
-                      </ul>
-                    </TimelineItem>
-                  </Fade>
-                ))}
-              </Timeline>
-            </Container>
-          </div>
-        ) : <FallbackSpinner /> }
-    </>
+                <div className="xp__meta">
+                  <span className="xp__date">{item.dateText}</span>
+                  {isCurrent && <span className="xp__now">Now</span>}
+                </div>
+                <span className="xp__marker" aria-hidden="true" />
+                <article className="panel panel--pad spotlight xp__card" onMouseMove={trackSpotlight}>
+                  <h2 className="xp__role">{item.title}</h2>
+                  <p className="xp__company">
+                    <span className="text-accent">{item.subtitle}</span>
+                    {item.workType && <span className="xp__type">{item.workType}</span>}
+                  </p>
+                  <ul className="xp__list">
+                    {item.workDescription.map((point) => (
+                      <li key={point}>
+                        <ReactMarkdown children={point} components={{ p: 'span' }} />
+                      </li>
+                    ))}
+                  </ul>
+                  {item.tech?.length > 0 && (
+                    <ul className="tags" aria-label="Technologies">
+                      {item.tech.map((tech) => <li className="tag" key={tech}>{tech}</li>)}
+                    </ul>
+                  )}
+                </article>
+              </Reveal>
+            );
+          })}
+        </ol>
+      ) : <FallbackSpinner />}
+    </div>
   );
 }
 
 Experience.propTypes = {
   header: PropTypes.string.isRequired,
+  subtitle: PropTypes.string,
+};
+
+Experience.defaultProps = {
+  subtitle: '',
 };
 
 export default Experience;

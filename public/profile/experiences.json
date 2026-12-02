@@ -1,7 +1,7 @@
 {
     "experiences": [
         {
-            "title": "SENIOR FULL STACK DEVELOPER",
+            "title": "Senior Full Stack Developer",
             "subtitle": "Sysreforms International",
             "workType": "Full-time",
             "workDescription": [
@@ -11,10 +11,11 @@
                 "Built React-based admin dashboards and dynamic UI components",
                 "Optimized backend performance using Node.js child processes and scalable architecture design"
             ],
+            "tech": ["Node.js", "Express.js", "React", "MSSQL", "RBAC"],
             "dateText": "Jun 2024 – Present"
         },
         {
-            "title": "SOFTWARE ENGINEER / BACKEND DEVELOPER",
+            "title": "Software Engineer / Backend Developer",
             "subtitle": "F3 Technologies",
             "workType": "Full-time",
             "workDescription": [
@@ -23,10 +24,24 @@
                 "Integrated Firebase Authentication, FCM notifications, and messaging services",
                 "Designed secure APIs for sensitive healthcare and insurance data systems"
             ],
+            "tech": ["Node.js", "Firebase", "Cloud Functions", "FCM"],
             "dateText": "Jun 2022 – May 2024"
         },
         {
-            "title": "WEB DEVELOPER",
+            "title": "Junior Node.js Developer",
+            "subtitle": "K-Soft (Kahuta Research Laboratory)",
+            "workDescription": [
+                "Began my career as a Node.js developer, building learning projects including a weather monitoring app, a blood donor app, and a Fiverr clone",
+                "Integrated payment gateways to ensure smooth, reliable transactions",
+                "Focused on writing clean, efficient code that maximizes performance",
+                "Designed database structures that manage data effectively",
+                "Applied this knowledge to real-time projects, gaining hands-on production experience"
+            ],
+            "tech": ["Node.js", "Payment Gateways", "Database Design"],
+            "dateText": "Jan 2022 – Aug 2022"
+        },
+        {
+            "title": "Web Developer",
             "subtitle": "Al-Right Tech",
             "workType": "Full-time",
             "workDescription": [
@@ -35,6 +50,7 @@
                 "Implemented authentication systems and optimized database performance",
                 "Worked on API development and system enhancements"
             ],
+            "tech": ["Node.js", "MongoDB", "Authentication"],
             "dateText": "Jun 2020 – Jul 2021"
         }
     ]

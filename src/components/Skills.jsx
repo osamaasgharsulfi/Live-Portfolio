@@ -1,77 +1,54 @@
-import React, { useEffect, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import React from 'react';
 import PropTypes from 'prop-types';
-import Fade from 'react-reveal';
-import { Container } from 'react-bootstrap';
 import Header from './Header';
 import endpoints from '../constants/endpoints';
+import useFetch from '../hooks/useFetch';
 import FallbackSpinner from './FallbackSpinner';
+import Reveal from './ui/Reveal';
+import trackSpotlight from './ui/spotlight';
 
-const styles = {
-  iconStyle: {
-    height: 75,
-    width: 75,
-    margin: 10,
-    marginBottom: 0,
-  },
-  introTextContainer: {
-    whiteSpace: 'pre-wrap',
-  },
-};
-
-function Skills(props) {
-  const { header } = props;
-  const [data, setData] = useState(null);
-
-  const renderSkillsIntro = (intro) => (
-    <h4 style={styles.introTextContainer}>
-      <ReactMarkdown children={intro} />
-    </h4>
-  );
-
-  useEffect(() => {
-    fetch(endpoints.skills, {
-      method: 'GET',
-    })
-      .then((res) => res.json())
-      .then((res) => setData(res))
-      .catch((err) => err);
-  }, []);
+function Skills({ header, subtitle }) {
+  const data = useFetch(endpoints.skills);
 
   return (
-    <>
-      <Header title={header} />
+    <div className="page-container">
+      <Header title={header} subtitle={subtitle || data?.intro} />
       {data ? (
-        <Fade>
-          <div className="section-content-container">
-            <Container>
-              {renderSkillsIntro(data.intro)}
-              {data.skills?.map((rows) => (
-                <div className="mt-5" key={rows.title}>
-                  <br />
-                  <h3 className="mb-4">{rows.title}</h3>
-                  {rows.items.map((item) => (
-                    <div key={item.title} style={{ display: 'inline-block' }}>
-                      <img
-                        style={styles.iconStyle}
-                        src={`${process.env.PUBLIC_URL}/${item.icon}`}
-                        alt={item.title}
-                      />
-                      <p>{item.title}</p>
-                    </div>
-                  ))}
+        <div className="skills-grid">
+          {data.skills?.map((group, index) => (
+            <Reveal key={group.title} delay={index * 80}>
+              <article className="panel panel--pad spotlight skill-card" onMouseMove={trackSpotlight}>
+                <div className="skill-card__head">
+                  <span className="skill-card__index">{String(index + 1).padStart(2, '0')}</span>
+                  <h2 className="skill-card__title">{group.title}</h2>
+                  <span className="skill-card__count">{`${group.items.length} tools`}</span>
                 </div>
-              ))}
-            </Container>
-          </div>
-        </Fade>
+                <ul className="skill-chips">
+                  {group.items.map((item) => (
+                    <li className="skill-chip" key={item.title}>
+                      <span className="skill-icon">
+                        <img src={`${process.env.PUBLIC_URL}/${item.icon}`} alt="" loading="lazy" />
+                      </span>
+                      {item.title}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       ) : <FallbackSpinner />}
-    </>
+    </div>
   );
 }
 
 Skills.propTypes = {
   header: PropTypes.string.isRequired,
+  subtitle: PropTypes.string,
+};
+
+Skills.defaultProps = {
+  subtitle: '',
 };
 
 export default Skills;
