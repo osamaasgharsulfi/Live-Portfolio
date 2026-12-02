@@ -1,8 +1,9 @@
 {
     "experiences": [
         {
-            "title": "SENIOR FULL STACK DEVELOPER",
+            "title": "Senior Full Stack Developer",
             "subtitle": "Sysreforms International",
+            "companyUrl": "https://www.sysreforms.com/",
             "workType": "Full-time",
             "workDescription": [
                 "Led backend architecture and development for WOAH platforms including PVS and SONT",
@@ -11,11 +12,19 @@
                 "Built React-based admin dashboards and dynamic UI components",
                 "Optimized backend performance using Node.js child processes and scalable architecture design"
             ],
+            "tech": [
+                "Node.js",
+                "Express.js",
+                "React",
+                "MSSQL",
+                "RBAC"
+            ],
             "dateText": "Jun 2024 – Present"
         },
         {
-            "title": "SOFTWARE ENGINEER / BACKEND DEVELOPER",
+            "title": "Software Engineer / Backend Developer",
             "subtitle": "F3 Technologies",
+            "companyUrl": "https://f3technologies.eu/",
             "workType": "Full-time",
             "workDescription": [
                 "Developed backend services for healthcare and enterprise applications in production",
@@ -23,17 +32,47 @@
                 "Integrated Firebase Authentication, FCM notifications, and messaging services",
                 "Designed secure APIs for sensitive healthcare and insurance data systems"
             ],
+            "tech": [
+                "Node.js",
+                "Firebase",
+                "Cloud Functions",
+                "FCM",
+                "Insurance APIs"
+            ],
             "dateText": "Jun 2022 – May 2024"
         },
         {
-            "title": "WEB DEVELOPER",
+            "title": "Junior Node.js Developer",
+            "subtitle": "K-Soft (Kahuta Research Laboratory)",
+            "workDescription": [
+                "Began my career as a Node.js developer, building learning projects including a weather monitoring app, a blood donor app, and a Fiverr clone",
+                "Integrated payment gateways to ensure smooth, reliable transactions",
+                "Focused on writing clean, efficient code that maximizes performance",
+                "Designed database structures that manage data effectively",
+                "Applied this knowledge to real-time projects, gaining hands-on production experience"
+            ],
+            "tech": [
+                "Node.js",
+                "Payment Gateways",
+                "Database Design"
+            ],
+            "dateText": "Jan 2022 – Aug 2022"
+        },
+        {
+            "title": "Web Developer",
             "subtitle": "Al-Right Tech",
+            "companyUrl": "https://alrighttech.com/",
             "workType": "Full-time",
             "workDescription": [
                 "Developed backend services using Node.js and MongoDB for client applications",
                 "Refactored legacy systems to modern architecture improving stability",
                 "Implemented authentication systems and optimized database performance",
                 "Worked on API development and system enhancements"
+            ],
+            "tech": [
+                "Node.js",
+                "MongoDB",
+                "Authentication"
             ],
             "dateText": "Jun 2020 – Jul 2021"
         }

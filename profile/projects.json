@@ -3,7 +3,15 @@
         {
             "image": "images/projects/PVS.jpg",
             "title": "PVS – Performance of Veterinary Services (WOAH)",
+            "category": "WOAH · Global Animal Health",
             "bodyText": "A global capacity-building platform by WOAH focused on strengthening veterinary and aquatic animal health systems through structured evaluations and data-driven reporting. Contributed to building dynamic mission workflows, survey systems, and analytics-ready data pipelines.",
+            "highlights": [
+                "Developed **dynamic mission forms** to support data collection across multiple mission phases, improving consistency and efficiency in field assessments.",
+                "Developed **React-based dynamic survey UIs** that render surveys in real time from backend configuration.",
+                "Built a reusable Dynamic Library for survey creation, question flow, validations and scoring logic.",
+                "Implemented a **Question Bank system** with reusable, categorized and version-controlled questions.",
+                "Enabled dynamic survey rendering, response storage and analytics-ready data structures for large-scale assessments."
+            ],
             "links": [
                 {
                     "text": "Live",
@@ -21,7 +29,13 @@
         {
             "image": "images/projects/sont.jpg",
             "title": "SONT – Standard Online Navigation Tool (WOAH)",
+            "category": "WOAH · Document Management",
             "bodyText": "A centralized document management system for WOAH that streamlines navigation and organization of international animal health standards, codes, and manuals with secure workflows and structured content management.",
+            "highlights": [
+                "Backend owner for a document management and publication platform supporting WOAH standards.",
+                "Implemented intelligent **document parsing, cross-referencing** and structured content management.",
+                "Built secure **RBAC workflows** and optimized large-scale data migration processes."
+            ],
             "links": [
                 {
                     "text": "Live",
@@ -39,7 +53,13 @@
         {
             "image": "images/projects/myindici.png",
             "title": "MyIndici – Healthcare Patient Portal",
+            "category": "Healthcare · Insurance · New Zealand",
             "bodyText": "A secure cloud-based healthcare platform used in New Zealand enabling patients to manage appointments, prescriptions, health records, virtual consultations, and payments.",
+            "highlights": [
+                "Developed backend modules for **accident and insurance claim handling**.",
+                "Implemented secure data handling for medical and insurance records.",
+                "Optimized APIs for performance and reliability in production systems."
+            ],
             "links": [
                 {
                     "text": "Live",
@@ -50,8 +70,29 @@
                 "Node JS",
                 "Firebase",
                 "Healthcare APIs",
-                "Security",
-                "Cloud"
+                "Insurance Claims",
+                "Security"
+            ]
+        },
+        {
+            "image": "images/projects/eizhar.svg",
+            "title": "Eizhar – Property Management App",
+            "category": "PropTech · Payments · Mobile Backend",
+            "bodyText": "A property marketplace app for buying, selling, and renting properties, backed by an admin panel for managing the app. I built the Node.js REST APIs behind it — from authentication and role-based access to payments and push notifications.",
+            "highlights": [
+                "Developed RESTful APIs using Node.js and Express.js to enable seamless property buying, selling, and renting, alongside admin functionality for app management.",
+                "Implemented authentication and role-based authorization so every user gets personalized access permissions and functionality.",
+                "Integrated the **Blinq payment gateway** for a smooth, secure in-app transaction flow.",
+                "Enabled Firebase messaging and **FCM push notifications** to keep users informed in real time.",
+                "Collaborated closely with the frontend team to define API contracts, ensuring cohesive integration between frontend and backend."
+            ],
+            "links": [],
+            "tags": [
+                "Node JS",
+                "Express JS",
+                "RBAC",
+                "Blinq Payments",
+                "Firebase FCM"
             ]
         }
     ]

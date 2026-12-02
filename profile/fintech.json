@@ -1,0 +1,75 @@
+{
+    "capabilities": [
+        "Payment gateway integration",
+        "In-app transaction flows",
+        "Insurance claim workflows",
+        "Secure handling of financial & personal data",
+        "Auth & role-based access control",
+        "API contracts with frontend & product teams"
+    ],
+    "requestFlow": [
+        {
+            "step": "authenticate",
+            "status": "ok"
+        },
+        {
+            "step": "authorize · role check",
+            "status": "ok"
+        },
+        {
+            "step": "validate payload",
+            "status": "ok"
+        },
+        {
+            "step": "payment gateway",
+            "status": "200"
+        }
+    ],
+    "products": [
+        {
+            "name": "Eizhar",
+            "context": "PropTech marketplace app",
+            "title": "In-app property payments",
+            "summary": "Integrated the **Blinq payment gateway** so buyers and renters can pay inside the app, behind authenticated, role-based REST APIs built with Node.js and Express.",
+            "tags": [
+                "Blinq",
+                "Node.js",
+                "Express",
+                "RBAC"
+            ]
+        },
+        {
+            "name": "MyIndici",
+            "context": "Patient platform · New Zealand",
+            "title": "Accident & insurance claims",
+            "summary": "Built backend modules for **accident and insurance claim handling** on a patient platform that also takes online payments, with secure handling of medical and insurance records.",
+            "tags": [
+                "InsurTech",
+                "Secure APIs",
+                "Node.js"
+            ]
+        },
+        {
+            "name": "F3 Technologies",
+            "context": "Healthcare & enterprise backends",
+            "title": "Secure insurance-data APIs",
+            "summary": "Designed secure APIs for **sensitive healthcare and insurance data** running in production, and agreed API contracts with frontend and product teams.",
+            "tags": [
+                "Data security",
+                "API design",
+                "Firebase"
+            ]
+        },
+        {
+            "name": "K-Soft",
+            "context": "Marketplace apps",
+            "title": "Payment gateway integrations",
+            "summary": "Integrated **payment gateways** into marketplace-style apps, including a Fiverr-style freelance marketplace, with a focus on smooth, reliable transactions.",
+            "tags": [
+                "Payment gateways",
+                "Node.js",
+                "Marketplaces"
+            ]
+        }
+    ]
+}

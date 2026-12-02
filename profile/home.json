@@ -1,11 +1,55 @@
 {
   "name": "Osama Asghar",
   "role": "Full Stack Developer",
+  "status": "Senior Full Stack Developer @ Sysreforms",
+  "tagline": "I design and build **secure, scalable backends** — REST APIs, RBAC, payments and data-heavy systems — and the clean React interfaces that sit on top of them.",
   "description": "I am a Full Stack Developer with 4+ years of experience specializing in the MERN/SERN stack (Node.js, Express.js, React.js, Next.js, and SQL/NoSQL databases). I have strong expertise in building scalable backend systems, secure REST APIs, role-based access control (RBAC), and real-time applications. My experience spans healthcare, ERP, and enterprise platforms, where I focus on delivering high-performance, secure, and maintainable solutions. I also build responsive and user-friendly interfaces using React.js and modern UI libraries, ensuring seamless end-to-end product delivery.",
   "roles": [
-    "I Love Coding 💻",
-    "Building the Future with Code 🌐",
-    "I Craft Digital Experiences ✨",
-    "Turning Ideas into High-Performance Apps 🔥"
-  ]
+    "Building REST APIs that scale",
+    "Integrating payments & fintech flows",
+    "Designing RBAC for multi-role workflows",
+    "Shipping healthcare & enterprise platforms"
+  ],
+  "stats": [
+    {
+      "value": 4,
+      "suffix": "+",
+      "label": "Years shipping production software"
+    },
+    {
+      "value": 4,
+      "label": "Companies & teams"
+    },
+    {
+      "value": 4,
+      "label": "Featured platforms"
+    },
+    {
+      "value": 4,
+      "label": "Domains — healthcare, enterprise, fintech & PropTech"
+    }
+  ],
+  "profileCard": {
+    "fileName": "developer.ts",
+    "variable": "osama",
+    "fields": {
+      "role": "Full Stack Developer",
+      "experience": "4+ years",
+      "currentlyAt": "Sysreforms International",
+      "stack": [
+        "Node.js",
+        "Express",
+        "React",
+        "Next.js",
+        "MSSQL",
+        "MongoDB"
+      ],
+      "loves": [
+        "REST APIs",
+        "RBAC",
+        "Payments"
+      ],
+      "shipsToProduction": true
+    }
+  }
 }

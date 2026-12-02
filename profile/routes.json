@@ -3,7 +3,26 @@
         {
             "component": "About",
             "path": "/about",
-            "headerTitle": "About"
+            "headerTitle": "About",
+            "subtitle": "The person behind the commits — how I think, what I build, and what I care about."
+        },
+        {
+            "component": "Experience",
+            "path": "/experience",
+            "headerTitle": "Experience",
+            "subtitle": "4+ years across healthcare, enterprise, fintech, PropTech and international development."
+        },
+        {
+            "component": "Fintech",
+            "path": "/fintech",
+            "headerTitle": "Fintech & Payments",
+            "subtitle": "Payments, insurance claims and sensitive financial data — the parts of a product where correctness and security matter most."
+        },
+        {
+            "component": "Projects",
+            "path": "/projects",
+            "headerTitle": "Projects",
+            "subtitle": "Selected platforms I've designed, built and shipped to production."
         },
         {
             "component": "Skills",
@@ -11,19 +30,9 @@
             "headerTitle": "Skills"
         },
         {
-            "component": "Education",
-            "path": "/education",
-            "headerTitle": "Education"
-        },
-        {
-            "component": "Experience",
-            "path": "/experience",
-            "headerTitle": "Experience"
-        },
-        {
-            "component": "Projects",
-            "path": "/projects",
-            "headerTitle": "Projects"
+            "component": "Contact",
+            "path": "/contact",
+            "headerTitle": "Contact"
         }
     ]
 }

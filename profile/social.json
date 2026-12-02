@@ -1,17 +1,20 @@
 {
     "social": [
         {
-            "network" : "linkedin",
+            "network": "github",
+            "href": "https://github.com/osamaasgharsulfi"
+        },
+        {
+            "network": "linkedin",
             "href": "https://www.linkedin.com/in/osamaasghar/"
         },
         {
-            "network" : "whatsapp",
-            "href": "tel:+923125920981"
+            "network": "email",
+            "href": "mailto:asgharusama4@gmail.com"
         },
         {
-            "network" : "email",
-            "href": "mailto:asgharusama4@gmail.com"
+            "network": "whatsapp",
+            "href": "tel:+923125920981"
         }
-        
     ]
 }
